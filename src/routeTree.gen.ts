@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TarjetaCodeRouteImport } from './routes/tarjeta.$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TarjetaCodeRoute = TarjetaCodeRouteImport.update({
+  id: '/tarjeta/$code',
+  path: '/tarjeta/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/tarjeta/$code': typeof TarjetaCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/tarjeta/$code': typeof TarjetaCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/tarjeta/$code': typeof TarjetaCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/tarjeta/$code'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/tarjeta/$code'
+  id: '__root__' | '/' | '/tarjeta/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  TarjetaCodeRoute: typeof TarjetaCodeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tarjeta/$code': {
+      id: '/tarjeta/$code'
+      path: '/tarjeta/$code'
+      fullPath: '/tarjeta/$code'
+      preLoaderRoute: typeof TarjetaCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  TarjetaCodeRoute: TarjetaCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
