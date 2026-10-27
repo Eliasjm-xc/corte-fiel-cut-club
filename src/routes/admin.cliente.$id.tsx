@@ -14,7 +14,7 @@ export const Route = createFileRoute("/admin/cliente/$id")({
   head: () => ({
     meta: [
       { title: "Cliente · JM BARBER" },
-      ...
+      { name: "description", content: "Tarjeta, mensajes y fotos del cliente." },
       { property: "og:title", content: "Cliente · JM BARBER" },
       { property: "og:description", content: "Tarjeta, mensajes y fotos del cliente." },
       { property: "og:type", content: "website" },
