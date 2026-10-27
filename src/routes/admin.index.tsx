@@ -14,7 +14,7 @@ import { generateCode, nextReward, TOTAL_CUTS } from "@/lib/loyalty";
 export const Route = createFileRoute("/admin/")({
   head: () => ({
     meta: [
-      { title: "Panel del barbero · La Barbería" },
+      { title: "Panel del barbero · JM BARBER" },
       { name: "description", content: "Administra las tarjetas de tus clientes." },
       { property: "og:title", content: "Panel del barbero" },
       { property: "og:description", content: "Administra las tarjetas de tus clientes." },
@@ -88,7 +88,10 @@ function NewClient() {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const { error } = await supabase.from("clients").insert({ ...f, phone: f.phone.replace(/\D/g, ""), code: generateCode() });
-    if (error) return toast.error("No se pudo guardar");
+    if (error) {
+      toast.error("No se pudo guardar");
+      return;
+    }
     toast.success("Cliente agregado");
     setF({ first_name: "", last_name: "", phone: "" });
     setOpen(false);

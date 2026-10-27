@@ -13,9 +13,9 @@ import { buildMessage, rewardForCut, TOTAL_CUTS, whatsappLink } from "@/lib/loya
 export const Route = createFileRoute("/admin/cliente/$id")({
   head: () => ({
     meta: [
-      { title: "Cliente · La Barbería" },
+      { title: "Cliente · JM BARBER" },
       { name: "description", content: "Tarjeta, mensajes y fotos del cliente." },
-      { property: "og:title", content: "Cliente · La Barbería" },
+      { property: "og:title", content: "Cliente · JM BARBER" },
       { property: "og:description", content: "Tarjeta, mensajes y fotos del cliente." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -53,14 +53,20 @@ function ClientPage() {
 
   async function setStamps(stamps: number, extra: Record<string, unknown> = {}) {
     const { error } = await supabase.from("clients").update({ stamps, ...extra }).eq("id", id);
-    if (error) return toast.error("No se pudo actualizar");
+    if (error) {
+      toast.error("No se pudo actualizar");
+      return;
+    }
     refetch();
     qc.invalidateQueries({ queryKey: ["clients"] });
   }
 
   function toggle(n: number) {
     if (!c) return;
-    if (n <= c.stamps) return setStamps(n - 1);
+    if (n <= c.stamps) {
+      setStamps(n - 1);
+      return;
+    }
     const r = rewardForCut(n);
     setStamps(n, { last_visit: new Date().toISOString() });
     toast.success(r === "free" ? `Corte ${n}: ¡GRATIS!` : r === "discount" ? `Corte ${n}: 50% de descuento` : `Corte ${n} marcado`);

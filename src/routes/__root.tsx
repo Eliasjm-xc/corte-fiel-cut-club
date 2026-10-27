@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "La Barbería · Tarjeta de cliente frecuente" },
+      { title: "JM BARBER · Tarjeta de cliente frecuente" },
       { name: "description", content: "Barbería en Cordillera de Los Andes #616. Tarjeta de cliente frecuente." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

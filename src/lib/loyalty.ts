@@ -4,7 +4,7 @@ export const FREE_CUT = 10;
 export const INSTAGRAM_BONUS_CUTS = 2;
 
 export const BUSINESS = {
-  name: "La Barbería",
+  name: "JM BARBER",
   phone: "81 1378 3111",
   phoneIntl: "528113783111",
   address: "Cordillera de Los Andes #616",

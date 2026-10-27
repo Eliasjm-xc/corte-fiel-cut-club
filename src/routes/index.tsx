@@ -12,9 +12,9 @@ import { registerClient } from "@/lib/public.functions";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "La Barbería · Precios, horario y tarjeta de cliente" },
+      { title: "JM BARBER · Precios, horario y tarjeta de cliente" },
       { name: "description", content: "Cortes, barba y diseños en Cordillera de Los Andes #616. Regístrate y gana cortes con tu tarjeta de cliente frecuente." },
-      { property: "og:title", content: "La Barbería · Tarjeta de cliente frecuente" },
+      { property: "og:title", content: "JM BARBER · Tarjeta de cliente frecuente" },
       { property: "og:description", content: "Regístrate, junta 10 cortes: el 5º con 50% y el 10º gratis." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
