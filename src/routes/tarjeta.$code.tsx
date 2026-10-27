@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Instagram } from "lucide-react";
 import { StampCard } from "@/components/StampCard";
 import { getCardByCode } from "@/lib/public.functions";
 import { BUSINESS, nextReward, TOTAL_CUTS } from "@/lib/loyalty";
@@ -46,6 +46,14 @@ function CardPage() {
             {card.cards_completed > 0 && (
               <p className="mt-2 text-xs text-muted-foreground">Tarjetas completadas: {card.cards_completed}</p>
             )}
+            <a
+              href={BUSINESS.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-primary"
+            >
+              <Instagram className="size-4" /> Síguenos @{BUSINESS.instagram}
+            </a>
           </div>
         </>
       )}
