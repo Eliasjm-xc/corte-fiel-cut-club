@@ -88,7 +88,10 @@ function NewClient() {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const { error } = await supabase.from("clients").insert({ ...f, phone: f.phone.replace(/\D/g, ""), code: generateCode() });
-    if (error) return toast.error("No se pudo guardar");
+    if (error) {
+      toast.error("No se pudo guardar");
+      return;
+    }
     toast.success("Cliente agregado");
     setF({ first_name: "", last_name: "", phone: "" });
     setOpen(false);
