@@ -10,11 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as TarjetaCodeRouteImport } from './routes/tarjeta.$code'
+import { Route as AdminClienteIdRouteImport } from './routes/admin.cliente.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TarjetaCodeRoute = TarjetaCodeRouteImport.update({
@@ -22,31 +29,44 @@ const TarjetaCodeRoute = TarjetaCodeRouteImport.update({
   path: '/tarjeta/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminClienteIdRoute = AdminClienteIdRouteImport.update({
+  id: '/admin/cliente/$id',
+  path: '/admin/cliente/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/tarjeta/$code': typeof TarjetaCodeRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/cliente/$id': typeof AdminClienteIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/tarjeta/$code': typeof TarjetaCodeRoute
+  '/admin': typeof AdminIndexRoute
+  '/admin/cliente/$id': typeof AdminClienteIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/tarjeta/$code': typeof TarjetaCodeRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/cliente/$id': typeof AdminClienteIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/tarjeta/$code'
+  fullPaths: '/' | '/tarjeta/$code' | '/admin/' | '/admin/cliente/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/tarjeta/$code'
-  id: '__root__' | '/' | '/tarjeta/$code'
+  to: '/' | '/tarjeta/$code' | '/admin' | '/admin/cliente/$id'
+  id: '__root__' | '/' | '/tarjeta/$code' | '/admin/' | '/admin/cliente/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   TarjetaCodeRoute: typeof TarjetaCodeRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminClienteIdRoute: typeof AdminClienteIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,11 +78,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tarjeta/$code': {
       id: '/tarjeta/$code'
       path: '/tarjeta/$code'
       fullPath: '/tarjeta/$code'
       preLoaderRoute: typeof TarjetaCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/cliente/$id': {
+      id: '/admin/cliente/$id'
+      path: '/admin/cliente/$id'
+      fullPath: '/admin/cliente/$id'
+      preLoaderRoute: typeof AdminClienteIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -71,6 +105,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TarjetaCodeRoute: TarjetaCodeRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminClienteIdRoute: AdminClienteIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
