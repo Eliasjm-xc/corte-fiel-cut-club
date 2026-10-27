@@ -13,9 +13,9 @@ import { buildMessage, rewardForCut, TOTAL_CUTS, whatsappLink } from "@/lib/loya
 export const Route = createFileRoute("/admin/cliente/$id")({
   head: () => ({
     meta: [
-      { title: "Cliente · La Barbería" },
-      { name: "description", content: "Tarjeta, mensajes y fotos del cliente." },
-      { property: "og:title", content: "Cliente · La Barbería" },
+      { title: "Cliente · JM BARBER" },
+      ...
+      { property: "og:title", content: "Cliente · JM BARBER" },
       { property: "og:description", content: "Tarjeta, mensajes y fotos del cliente." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

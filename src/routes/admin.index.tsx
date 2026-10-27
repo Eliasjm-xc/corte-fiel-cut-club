@@ -14,7 +14,7 @@ import { generateCode, nextReward, TOTAL_CUTS } from "@/lib/loyalty";
 export const Route = createFileRoute("/admin/")({
   head: () => ({
     meta: [
-      { title: "Panel del barbero · La Barbería" },
+      { title: "Panel del barbero · JM BARBER" },
       { name: "description", content: "Administra las tarjetas de tus clientes." },
       { property: "og:title", content: "Panel del barbero" },
       { property: "og:description", content: "Administra las tarjetas de tus clientes." },
