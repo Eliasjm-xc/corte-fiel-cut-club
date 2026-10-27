@@ -57,6 +57,9 @@ function Index() {
           <a href={`https://maps.google.com/?q=${encodeURIComponent(BUSINESS.address + ", Monterrey")}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full border border-border px-4 py-2 hover:border-primary">
             <MapPin className="size-4 text-primary" /> {BUSINESS.address}
           </a>
+          <a href={BUSINESS.instagramUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full border border-border px-4 py-2 hover:border-primary">
+            <Instagram className="size-4 text-primary" /> @{BUSINESS.instagram}
+          </a>
         </div>
       </header>
 
@@ -101,7 +104,11 @@ function Index() {
             <Checkbox checked={form.follows_instagram} onCheckedChange={(v) => setForm({ ...form, follows_instagram: v === true })} className="mt-0.5" />
             <span>
               <Instagram className="mr-1 inline size-4 text-accent" />
-              Ya sigo a la barbería en Instagram — <b className="text-primary">¡{INSTAGRAM_BONUS_CUTS} cortes de regalo en mi tarjeta!</b>
+              Ya sigo a{" "}
+              <a href={BUSINESS.instagramUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-primary">
+                @{BUSINESS.instagram}
+              </a>{" "}
+              en Instagram — <b className="text-primary">¡{INSTAGRAM_BONUS_CUTS} cortes de regalo en mi tarjeta!</b>
             </span>
           </label>
           <Button type="submit" disabled={loading} className="w-full bg-brass font-semibold">

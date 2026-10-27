@@ -8,7 +8,8 @@ export const BUSINESS = {
   phone: "81 1378 3111",
   phoneIntl: "528113783111",
   address: "Cordillera de Los Andes #616",
-  instagram: "", // pendiente: usuario de Instagram
+  instagram: "jmbarber_s",
+  instagramUrl: "https://www.instagram.com/jmbarber_s/",
   hours: [
     { days: "Lunes a viernes", time: "11:00 am – 9:00 pm" },
     { days: "Sábado", time: "11:00 am – 8:00 pm" },
