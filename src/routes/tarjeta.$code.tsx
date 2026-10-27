@@ -9,7 +9,7 @@ export const Route = createFileRoute("/tarjeta/$code")({
   head: () => ({
     meta: [
       { title: "Mi tarjeta · JM BARBER" },
-      ...
+      { name: "description", content: "Consulta cuántos cortes llevas en tu tarjeta." },
       { property: "og:title", content: "Mi tarjeta · JM BARBER" },
       { property: "og:description", content: "Consulta cuántos cortes llevas." },
       { property: "og:type", content: "website" },
