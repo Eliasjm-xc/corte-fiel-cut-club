@@ -9,6 +9,10 @@ export function useAdmin() {
 
   useEffect(() => {
     const check = async (s: Session | null) => {
+      if (s) {
+        const { data, error } = await supabase.auth.getUser();
+        if (error || !data.user?.email_confirmed_at) s = null;
+      }
       setSession(s);
       if (!s) {
         setIsAdmin(false);
@@ -23,7 +27,9 @@ export function useAdmin() {
       setTimeout(() => check(s), 0);
     });
     supabase.auth.getSession().then(({ data }) => check(data.session));
-    return () => sub.subscription.unsubscribe();
+    const refresh = () => { void supabase.auth.getSession().then(({ data }) => check(data.session)); };
+    window.addEventListener("focus", refresh);
+    return () => { sub.subscription.unsubscribe(); window.removeEventListener("focus", refresh); };
   }, []);
 
   return { session, isAdmin, loading };
