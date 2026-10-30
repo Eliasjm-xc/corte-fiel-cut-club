@@ -34,8 +34,7 @@ export const registerClient = createServerFn({ method: "POST" })
         instagram_bonus: data.follows_instagram,
       });
       if (!error) return { code, existing: false };
-      if (!error.message.includes("duplicate")) throw error;("No se pudo registrar");
-    }
+      if (!error.message.includes("duplicate")) throw error;
     throw new Error("No se pudo generar el código");
   });
 
