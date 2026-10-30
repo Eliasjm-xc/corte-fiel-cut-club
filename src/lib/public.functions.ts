@@ -23,7 +23,7 @@ export const registerClient = createServerFn({ method: "POST" })
       .maybeSingle();
     if (existing) return { code: existing.code, existing: true };
 
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 20; i) {
       const code = generateCode();
       const { error } = await supabaseAdmin.from("clients").insert({
         first_name: data.first_name,
