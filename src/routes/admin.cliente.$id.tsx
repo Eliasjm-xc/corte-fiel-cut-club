@@ -69,7 +69,7 @@ function ClientPage() {
     }
     const r = rewardForCut(n);
     setStamps(n, { last_visit: new Date().toISOString() });
-    toast.success(r === "free" ? `Corte ${n}: ¡GRATIS!` : r === "discount" ? `Corte ${n}: 50% de descuento` : `Corte ${n} marcado`);
+    toast.success(r === "free" ? `Corte ${n}: ¡GRATIS!` : r === "discount" ? `Corte ${n}: 30% de descuento` : `Corte ${n} marcado`);
   }
 
   async function upload(files: FileList | null) {
