@@ -29,13 +29,13 @@ function Index() {
   const [form, setForm] = useState({ first_name: "", last_name: "", phone: "", follows_instagram: false });
   const [loading, setLoading] = useState(false);
 
-  async function onRegister(e: React.FormEvent) {
+    async function onRegister(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
     try {
       const r = await registerClient({ data: form });
       toast.success(r.existing ? "Ya estabas registrado" : "¡Registro listo!");
-      navigate({ to: "/tarjeta/$code", params: { code: 
+      navigate({ to: "/tarjeta/$code", params: { code: r.code } });
     } catch (err) {
       console.error(err);
       toast.error("Error: " + (err as any)?.message);
