@@ -42,7 +42,6 @@ function Index() {
     }
       setLoading(false);
     }
-  }
 
   return (
     <main className="min-h-screen">
