@@ -25,7 +25,7 @@ hours: [
   { days: "Domingo", time: "10:30am a 8:00pm" },
   { days: "23, 24, 30 y 31 de Diciembre", time: "9:00am a 8:00pm", highlight: true },
 ],
-
+};
 export type NextReward = "free" | "discount" | "regular" | "complete";
 
 /** stamps = cortes marcados en la tarjeta actual (0..10) */
