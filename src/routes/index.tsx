@@ -36,9 +36,10 @@ function Index() {
       const r = await registerClient({ data: form });
       toast.success(r.existing ? "Ya estabas registrado" : "¡Registro listo!");
       navigate({ to: "/tarjeta/$code", params: { code: r.code } });
-    } catch {
-      toast.error("Revisa tus datos e intenta de nuevo");
-    } finally {
+       } catch (err) {
+      console.error(err);
+      toast.error("Error: " + (err as any)?.message);
+    }
       setLoading(false);
     }
   }
