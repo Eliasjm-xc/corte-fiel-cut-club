@@ -79,12 +79,12 @@ function Index() {
         <div className="rounded-xl border border-border bg-card p-6">
           <h2 className="mb-4 flex items-center gap-2 text-4xl text-primary"><Clock className="size-6" /> Horario</h2>
           <ul className="space-y-3">
-            {BUSINESS.hours.map((h) => (
-              <li key={h.days} className="flex justify-between">
-                <span className="font-medium">{h.days}</span>
-                <span className="text-muted-foreground">{h.time}</span>
-              </li>
-            ))}
+          {BUSINESS.hours.map((h: any) => (
+  <li key={h.days} className={`flex justify-between rounded-lg px-2 py-1 ${h.highlight ? "bg-amber-100 font-bold text-amber-800 border border-amber-300" : ""}`}>
+    <span className="font-medium">{h.days} {h.highlight ? "⭐" : ""}</span>
+    <span>{h.time}</span>
+  </li>
+))}
           </ul>
         </div>
       </section>
