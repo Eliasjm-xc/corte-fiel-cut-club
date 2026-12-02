@@ -47,7 +47,7 @@ function Index() {
     <main className="min-h-screen">
       <div className="h-2 bg-pole" />
       <header className="mx-auto max-w-5xl px-5 pb-10 pt-12 text-center">
-       <img src="/logo.png" alt="JM BARBER SHOP" className="mx-auto mb-3 size-32 rounded-full object-cover" />
+       <img src="/jm_barber_logo_cutout.png" alt="JM BARBER SHOP" className="mx-auto mb-3 size-32 rounded-full object-cover" />
 <h1 className="text-6xl text-foreground md:text-8xl">{BUSINESS.name}</h1>
         <p className="mt-2 text-muted-foreground">Cortes clásicos y modernos · Monterrey</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
