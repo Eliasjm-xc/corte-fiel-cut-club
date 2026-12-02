@@ -45,7 +45,7 @@ export const getCardByCode = createServerFn({ method: "GET" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: c } = await supabaseAdmin
       .from("clients")
-      .select("first_name, stamps, cards_completed, instagram_bonus, code")
+     .select("first_name, stamps, cards_completed, instagram_bonus, sigue_instagram, code")
       .eq("code", data.code.toUpperCase())
       .maybeSingle();
     return c ?? null;
