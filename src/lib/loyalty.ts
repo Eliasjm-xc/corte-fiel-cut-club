@@ -50,7 +50,7 @@ export function buildMessage(firstName: string, stamps: number, code: string): s
   if (r === "free")
     return `¡Hola ${firstName}! 🎉 Tu próximo corte es GRATIS. Llevas ${stamps} de ${TOTAL_CUTS}. Te esperamos en ${BUSINESS.address}. ${base}`;
   if (r === "discount")
-    return `¡Hola ${firstName}! 💈 Tu próximo corte tiene 50% de descuento. Llevas ${stamps} de ${TOTAL_CUTS}. Agenda al ${BUSINESS.phone}. ${base}`;
+    return `¡Hola ${firstName}! 💈 Tu próximo corte tiene 30% de descuento. Llevas ${stamps} de ${TOTAL_CUTS}. Agenda al ${BUSINESS.phone}. ${base}`;
   if (r === "complete")
     return `¡Hola ${firstName}! Completaste tu tarjeta de ${TOTAL_CUTS} cortes. ¡Gracias por tu preferencia! Empezamos una nueva tarjeta en tu próxima visita.`;
   return `¡Hola ${firstName}! ✂️ Ya te toca tu siguiente corte. Llevas ${stamps} de ${TOTAL_CUTS} (te faltan ${left} para tu corte gratis). Agenda al ${BUSINESS.phone}. ${base}`;
