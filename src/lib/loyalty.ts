@@ -10,19 +10,21 @@ export const BUSINESS = {
   address: "Cordillera de Los Andes #616",
   instagram: "jmbarber_s",
   instagramUrl: "https://www.instagram.com/jmbarber_s/",
-  hours: [
-    { days: "Lunes a viernes", time: "11:00 am – 9:00 pm" },
-    { days: "Sábado", time: "11:00 am – 8:00 pm" },
-    { days: "Domingo", time: "12:00 pm – 6:00 pm" },
-  ],
   prices: [
-    { name: "Corte", price: 180 },
-    { name: "Corte y barba", price: 280 },
-    { name: "Barba", price: 120 },
-    { name: "Black mask", price: 50 },
-    { name: "Diseño", price: 20 },
-  ],
-};
+  { name: "Corte", price: 220 },
+  { name: "Corte natural", price: 180 },
+  { name: "Corte y barba", price: 320 },
+  { name: "Barba", price: 130 },
+  { name: "Ceja", price: 30 },
+  { name: "Black mask", price: 50 },
+  { name: "Diseño", price: 20 },
+],
+hours: [
+  { days: "Lunes a viernes", time: "10:30am a 10:00pm" },
+  { days: "Sábado", time: "10:30am a 9:00pm" },
+  { days: "Domingo", time: "10:30am a 8:00pm" },
+  { days: "23, 24, 30 y 31 de Diciembre", time: "9:00am a 8:00pm", highlight: true },
+],
 
 export type NextReward = "free" | "discount" | "regular" | "complete";
 
