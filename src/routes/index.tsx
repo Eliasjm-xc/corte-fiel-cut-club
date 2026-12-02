@@ -35,14 +35,14 @@ function Index() {
     try {
       const r = await registerClient({ data: form });
       toast.success(r.existing ? "Ya estabas registrado" : "¡Registro listo!");
-      navigate({ to: "/tarjeta/$code", params: { code: r.code } });
-       } catch (err) {
+      navigate({ to: "/tarjeta/$code", params: { code: 
+    } catch (err) {
       console.error(err);
       toast.error("Error: " + (err as any)?.message);
-    }
+    } finally {
       setLoading(false);
     }
-
+  }
   return (
     <main className="min-h-screen">
       <div className="h-2 bg-pole" />
