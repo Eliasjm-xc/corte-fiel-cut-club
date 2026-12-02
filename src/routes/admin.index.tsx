@@ -87,7 +87,7 @@ function Dashboard() {
                       <p className="text-xs text-muted-foreground">{c.phone} · {c.code}</p>
                     </div>
                     {r === "free" && <span className="flex items-center gap-1 rounded-full bg-primary/15 px-2 py-1 text-xs text-primary"><Gift className="size-3" />Gratis</span>}
-                    {r === "discount" && <span className="flex items-center gap-1 rounded-full bg-accent/20 px-2 py-1 text-xs text-accent"><Percent className="size-3" />50%</span>}
+                    {r === "discount" && <span className="flex items-center gap-1 rounded-full bg-accent/20 px-2 py-1 text-xs text-accent"><Percent className="size-3" />30%</span>}
                     <span className="font-display text-2xl text-primary">{c.stamps}/{TOTAL_CUTS}</span>
                   </Link>
                 </li>
@@ -192,7 +192,7 @@ function AppointmentForm({ payment_method, selectedDate, onDone }: { payment_met
     setLoading(true);
     try {
       const r: any = await createAppointment({ data: { ...f, payment_method, appointment_date: selectedDate } });
-      if (r?.reward === "discount") toast.success("¡Este cliente tiene 50% en su 5º corte!");
+      if (r?.reward === "discount") toast.success("¡Este cliente tiene 30% en su 5º corte!");
       else if (r?.reward === "free") toast.success("¡Este cliente tiene su 10º corte GRATIS!");
       else toast.success("Corte registrado +1 en su tarjeta");
       setF({ client_name: "", phone: "", service: BUSINESS.prices[0]?.name || "Corte", price: BUSINESS.prices[0]?.price || 180 });
