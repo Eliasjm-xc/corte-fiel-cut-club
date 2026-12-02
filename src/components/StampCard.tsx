@@ -60,7 +60,7 @@ export function StampCard({
         })}
       </div>
       <div className="mt-5 flex justify-between text-xs text-muted-foreground">
-        <span>5º corte: <b className="text-accent">50% descuento</b></span>
+        <span>5º corte: <b className="text-accent">30% descuento</b></span>
         <span>10º corte: <b className="text-primary">GRATIS</b></span>
       </div>
     </div>
