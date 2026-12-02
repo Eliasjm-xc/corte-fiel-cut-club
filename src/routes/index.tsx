@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
       { title: "JM BARBER · Precios, horario y tarjeta de cliente" },
       { name: "description", content: "Cortes, barba y diseños en Cordillera de Los Andes #616. Regístrate y gana cortes con tu tarjeta de cliente frecuente." },
       { property: "og:title", content: "JM BARBER · Tarjeta de cliente frecuente" },
-      { property: "og:description", content: "Regístrate, junta 10 cortes: el 5º con 50% y el 10º gratis." },
+      { property: "og:description", content: "Regístrate, junta 10 cortes: el 5º con 30% y el 10º gratis." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -93,7 +93,7 @@ function Index() {
         <form onSubmit={onRegister} className="space-y-4 rounded-xl border border-primary/40 bg-card p-6 shadow-brass">
           <h2 className="text-4xl text-foreground">Tarjeta de cliente frecuente</h2>
           <p className="text-sm text-muted-foreground">
-            Junta 10 cortes: el <b className="text-accent">5º con 50%</b> y el <b className="text-primary">10º gratis</b>.
+            Junta 10 cortes: el <b className="text-accent">5º con 30%</b> y el <b className="text-primary">10º gratis</b>.
           </p>
           <div className="grid grid-cols-2 gap-3">
             <div><Label htmlFor="fn">Nombre</Label><Input id="fn" required value={form.first_name} onChange={(e) => setForm({ ...form, first_name: e.target.value })} /></div>
