@@ -114,6 +114,26 @@ function ClientPage() {
       </div>
 
       <StampCard stamps={c.stamps} onToggle={toggle} />
+            {c.sigue_instagram && !c.instagram_bonus && (
+        <section className="rounded-xl border border-amber-300 bg-amber-50 p-5">
+          <h2 className="text-2xl">⚠️ Pendiente de verificar Instagram</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Este cliente dice que te sigue en Instagram. Verifica en tu Instagram que de verdad te siga antes de darle el bono.</p>
+          <div className="mt-3 flex gap-2">
+            <Button className="flex-1 bg-green-600" onClick={async () => {
+              const { error } = await supabase.from("clients").update({ stamps: c.stamps + 2, instagram_bonus: true }).eq("id", id);
+              if (error) { toast.error("No se pudo confirmar"); return; }
+              toast.success("¡Bono confirmado! +2 cortes");
+              refetch();
+            }}>✅ Sí me sigue, dar +2 cortes</Button>
+            <Button variant="outline" className="flex-1" onClick={async () => {
+              await supabase.from("clients").update({ sigue_instagram: false }).eq("id", id);
+              toast.success("Marcado como que no sigue");
+              refetch();
+            }}>❌ No me sigue</Button>
+          </div>
+          <a href={`https://www.instagram.com/${"jmbarber_s"}/followers/`} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm text-primary underline">Ver mis seguidores en Instagram</a>
+        </section>
+      )}
       <p className="-mt-3 text-center text-xs text-muted-foreground">Toca un círculo para palomear el corte (o quitarlo).</p>
       {c.stamps >= TOTAL_CUTS && (
         <Button className="w-full bg-brass" onClick={() => setStamps(0, { cards_completed: c.cards_completed + 1 })}>
