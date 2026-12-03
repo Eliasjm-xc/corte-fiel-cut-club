@@ -33,6 +33,7 @@ export const registerClient = createServerFn({ method: "POST" })
         stamps: 0,
     instagram_bonus: false,
     sigue_instagram: data.follows_instagram,
+  });
   if (!error) return { code, existing: false };
   if (!error.message.includes("duplicate")) throw error;
 }
